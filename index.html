@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashie</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HOME SCREEN -->
+  <section id="screen-home" class="screen">
+    <header class="app-header">
+      <h1>Flashie</h1>
+      <p class="subtitle">Japanese · English vocabulary</p>
+    </header>
+
+    <div class="section-label">Preset Sets</div>
+    <div id="preset-sets" class="set-grid"></div>
+
+    <div id="uploaded-section" hidden>
+      <div class="section-label">Your Sets</div>
+      <div id="uploaded-sets" class="set-grid"></div>
+    </div>
+
+    <button id="btn-upload" class="btn btn-outline upload-btn">
+      <span class="btn-icon">＋</span> Upload CSV
+    </button>
+  </section>
+
+  <!-- SETTINGS SCREEN -->
+  <section id="screen-settings" class="screen" hidden>
+    <button class="btn-back" id="btn-back-settings">← Back</button>
+    <div class="settings-card">
+      <div id="settings-set-emoji" class="set-emoji-large"></div>
+      <h2 id="settings-set-name"></h2>
+      <p id="settings-card-count" class="card-count-label"></p>
+
+      <div class="direction-toggle">
+        <span class="toggle-label">Study direction</span>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="dir-a-to-b" data-dir="a→b">JP → EN</button>
+          <button class="toggle-btn" id="dir-b-to-a" data-dir="b→a">EN → JP</button>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn btn-primary btn-large">Start</button>
+    </div>
+  </section>
+
+  <!-- STUDY SCREEN -->
+  <section id="screen-study" class="screen" hidden>
+    <div class="study-header">
+      <button class="btn-quit" id="btn-quit">✕ Quit</button>
+      <span id="study-progress-text" class="progress-text"></span>
+    </div>
+    <div class="progress-bar-track">
+      <div id="progress-bar-fill" class="progress-bar-fill"></div>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card" id="flashcard">
+        <div class="card-inner" id="card-inner">
+          <div class="card-front">
+            <span id="card-prompt"></span>
+          </div>
+          <div class="card-back">
+            <span id="card-answer"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="choices" class="choices-grid"></div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="screen-results" class="screen" hidden>
+    <div class="results-wrap">
+      <div id="results-emoji" class="results-emoji"></div>
+      <h2 class="results-score" id="results-score"></h2>
+      <p class="results-pct" id="results-pct"></p>
+
+      <div id="missed-section" hidden>
+        <h3 class="missed-title">Review these</h3>
+        <ul id="missed-list" class="missed-list"></ul>
+      </div>
+
+      <div class="results-actions">
+        <button id="btn-again" class="btn btn-primary">Study Again</button>
+        <button id="btn-choose" class="btn btn-outline">Choose Set</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CSV UPLOAD MODAL -->
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <div class="modal">
+      <button class="modal-close" id="btn-modal-close">✕</button>
+      <h2 class="modal-title">Upload CSV</h2>
+      <p class="modal-hint">Two columns: <code>languageA</code>, <code>languageB</code> — minimum 10 rows.</p>
+
+      <label class="file-drop" id="file-drop" for="csv-input">
+        <span id="file-drop-label">Click or drag a .csv file here</span>
+        <input type="file" id="csv-input" accept=".csv" />
+      </label>
+
+      <div id="upload-error" class="upload-error" hidden></div>
+      <div id="upload-warn" class="upload-warn" hidden></div>
+
+      <button id="btn-confirm-upload" class="btn btn-primary" disabled>Add Set</button>
+    </div>
+  </div>
+
+  <!-- QUIT CONFIRM DIALOG -->
+  <div id="quit-overlay" class="modal-overlay" hidden>
+    <div class="modal modal-sm">
+      <p class="modal-confirm-text">Quit this session?</p>
+      <div class="modal-confirm-actions">
+        <button id="btn-quit-confirm" class="btn btn-danger">Quit</button>
+        <button id="btn-quit-cancel" class="btn btn-outline">Keep going</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
